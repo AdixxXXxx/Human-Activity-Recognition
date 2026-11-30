@@ -122,8 +122,12 @@ with workspace:
         mode = st.radio("Input source", ["Upload video", "Live camera"], horizontal=True)
         if mode == "Live camera":
             st.caption("Select Start and allow camera access. Keep your full body in view.")
-            webrtc_streamer(key="motion-camera", video_frame_callback=live_frame,
-                            media_stream_constraints={"video": True, "audio": False})
+            webrtc_streamer(
+                key="motion-camera",
+                video_frame_callback=live_frame,
+                rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
+                media_stream_constraints={"video": True, "audio": False},
+            )
         else:
             clip = st.file_uploader("Choose a video", type=["mp4","mov","avi","mkv"])
             key = (clip.file_id, cutoff) if clip is not None else None
